@@ -20,7 +20,18 @@ pub fn concurrent_counter(n_threads: usize, count_per_thread: usize) -> usize {
     // TODO: Spawn n_threads threads
     // TODO: In each thread, lock() and increment count_per_thread times
     // TODO: Join all threads, return final value
-    todo!()
+    let c = Arc::new(Mutex::new(0));
+
+    for _ in 0..n_threads {
+        let ac = c.clone();
+        let handle = thread::spawn(move || {
+            let mut x = ac.lock().unwrap();
+            *x += count_per_thread;
+        });
+        handle.join().unwrap() 
+    }
+    let x = c.lock().unwrap();
+    *x
 }
 
 /// Add elements to a shared vector concurrently using multiple threads.
@@ -32,7 +43,18 @@ pub fn concurrent_collect(n_threads: usize) -> Vec<usize> {
     // TODO: Create Arc<Mutex<Vec<usize>>>
     // TODO: Each thread pushes its own id
     // TODO: After joining all threads, sort the result and return
-    todo!()
+    let v = Arc::new(Mutex::new(Vec::new()));
+    for i in 0..n_threads {
+        let v = v.clone();
+        let handle = thread::spawn(move || {
+            let mut v = v.lock().unwrap();
+            v.push(i);
+        });
+        handle.join().unwrap();
+    }
+    let mut x = v.lock().unwrap();
+    x.sort();
+    *x
 }
 
 #[cfg(test)]
