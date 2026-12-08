@@ -54,7 +54,7 @@ pub fn concurrent_collect(n_threads: usize) -> Vec<usize> {
     }
     let mut x = v.lock().unwrap();
     x.sort();
-    *x
+    x.to_vec()
 }
 
 #[cfg(test)]
