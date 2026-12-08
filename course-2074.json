@@ -2,7 +2,7 @@
   "schema": 1,
   "courseId": 2074,
   "repository": "LearningOS/2026a-oscamp-base-Jinof",
-  "commit": "bc50202e2fdc63e39d528fbc95f32bcb7a04fd47",
+  "commit": "7911a042bd04bce793c11adeea6eece5edf47292",
   "score": 3,
   "totalScore": 100,
   "exercises": [
@@ -176,9 +176,9 @@
     }
   ],
   "student": "Jinof",
-  "runId": "47836748470",
+  "runId": "47954348673",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
